@@ -47,3 +47,20 @@ next steps: longer training, reward shaping that better balances
 completion-speed vs. congestion, and testing at higher robot counts /
 denser task loads where a heuristic's short-sightedness should hurt more
 than a learned policy's.
+
+## SHAP explanation of the MARL policy's decisions
+
+`explainability/shap_task_allocation.py` explains individual task-choice
+decisions with SHAP (KernelExplainer over the joint 84-feature observation).
+Raw output: [shap_explanations.json](shap_explanations.json). Across 5
+explained instances, the top contributing features are dominated by
+`is_idle` and `battery` flags — including flags belonging to *other*
+robots, not just the robot making the decision — while the deciding
+robot's own candidate-task `dx`/`dy`/`dist` features rarely rank in the top
+3. This is a useful diagnostic, not just a curiosity: it's consistent with
+the throughput gap above — a policy leaning mainly on coarse idle/battery
+flags rather than sharply on task-distance is exactly what would
+under-perform a purely distance-based greedy allocator. This narrows the
+Phase 6 next step: reward shaping or observation changes that push the
+policy to weight task distance more strongly are a concrete, falsifiable
+thing to try next, not a vague "train longer" hope.

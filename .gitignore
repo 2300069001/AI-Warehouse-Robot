@@ -14,7 +14,10 @@ simulation/demo_frame_preview.png
 # Models/datasets added in later phases — track via Git LFS or external storage
 models/*.pt
 models/*.pth
+models/weights/
 dataset/raw/
 backend/warehouse.db
 backend/test_warehouse.db
 *.db
+robot/perception/output/
+*.pt

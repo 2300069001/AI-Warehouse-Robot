@@ -1,0 +1,200 @@
+{
+  "robot_index": 0,
+  "results": [
+    {
+      "instance": 0,
+      "chosen_action": 4,
+      "action_prob": 0.2665916383266449,
+      "top_features": [
+        {
+          "feature": "r4_battery",
+          "shap_value": -0.03685463540051109
+        },
+        {
+          "feature": "r4_is_idle",
+          "shap_value": 0.028105806964824617
+        },
+        {
+          "feature": "r0_is_idle",
+          "shap_value": 0.025803362733154606
+        },
+        {
+          "feature": "r4_cand1_dy",
+          "shap_value": 0.020029994251604937
+        },
+        {
+          "feature": "r5_cand2_dy",
+          "shap_value": 0.016292722245138096
+        },
+        {
+          "feature": "r1_cand2_dy",
+          "shap_value": 0.01558140310077613
+        },
+        {
+          "feature": "r2_cand1_dy",
+          "shap_value": 0.013644642065373294
+        },
+        {
+          "feature": "r5_cand3_dy",
+          "shap_value": 0.01088088848614718
+        }
+      ]
+    },
+    {
+      "instance": 1,
+      "chosen_action": 3,
+      "action_prob": 0.34799641370773315,
+      "top_features": [
+        {
+          "feature": "r1_is_idle",
+          "shap_value": 0.06339473257159889
+        },
+        {
+          "feature": "r2_battery",
+          "shap_value": 0.018754116231028586
+        },
+        {
+          "feature": "r2_cand3_dy",
+          "shap_value": 0.017055499430426956
+        },
+        {
+          "feature": "r5_is_idle",
+          "shap_value": 0.01687416130573627
+        },
+        {
+          "feature": "r3_is_idle",
+          "shap_value": 0.013255014474068355
+        },
+        {
+          "feature": "r2_cand3_dist",
+          "shap_value": 0.012170124987361685
+        },
+        {
+          "feature": "r2_cand3_dx",
+          "shap_value": 0.008510996093364472
+        },
+        {
+          "feature": "r0_cand3_dist",
+          "shap_value": 0.008104663921125367
+        }
+      ]
+    },
+    {
+      "instance": 2,
+      "chosen_action": 2,
+      "action_prob": 0.3101550042629242,
+      "top_features": [
+        {
+          "feature": "r3_battery",
+          "shap_value": 0.0419249061685513
+        },
+        {
+          "feature": "r4_cand0_dy",
+          "shap_value": -0.027694136668164476
+        },
+        {
+          "feature": "r5_is_idle",
+          "shap_value": 0.02123496768834516
+        },
+        {
+          "feature": "r0_is_idle",
+          "shap_value": 0.02121391947211769
+        },
+        {
+          "feature": "r4_cand3_dy",
+          "shap_value": 0.015822646542259573
+        },
+        {
+          "feature": "r0_cand0_dx",
+          "shap_value": 0.010798358861326964
+        },
+        {
+          "feature": "r4_cand2_dx",
+          "shap_value": 0.008894189802359747
+        },
+        {
+          "feature": "r4_battery",
+          "shap_value": 0.004288923233257888
+        }
+      ]
+    },
+    {
+      "instance": 3,
+      "chosen_action": 0,
+      "action_prob": 0.6255433559417725,
+      "top_features": [
+        {
+          "feature": "r0_is_idle",
+          "shap_value": 0.2482419783881173
+        },
+        {
+          "feature": "r3_battery",
+          "shap_value": 0.0495581795138994
+        },
+        {
+          "feature": "r5_is_idle",
+          "shap_value": -0.03986218147949433
+        },
+        {
+          "feature": "r5_cand1_dx",
+          "shap_value": 0.019992747380382127
+        },
+        {
+          "feature": "r4_battery",
+          "shap_value": 0.019637512471501473
+        },
+        {
+          "feature": "r5_cand0_dy",
+          "shap_value": 0.015534642257893262
+        },
+        {
+          "feature": "r0_cand3_dist",
+          "shap_value": 0.009907989091272376
+        },
+        {
+          "feature": "r5_cand2_dx",
+          "shap_value": 0.008172113297735848
+        }
+      ]
+    },
+    {
+      "instance": 4,
+      "chosen_action": 4,
+      "action_prob": 0.258143812417984,
+      "top_features": [
+        {
+          "feature": "r4_is_idle",
+          "shap_value": -0.06791340530689259
+        },
+        {
+          "feature": "r0_battery",
+          "shap_value": 0.04463238180866643
+        },
+        {
+          "feature": "r0_is_idle",
+          "shap_value": 0.02475845347172961
+        },
+        {
+          "feature": "r5_battery",
+          "shap_value": 0.021868139144493915
+        },
+        {
+          "feature": "r5_cand3_dy",
+          "shap_value": 0.01756646603793345
+        },
+        {
+          "feature": "r4_cand1_dy",
+          "shap_value": 0.01647327246838795
+        },
+        {
+          "feature": "r5_cand0_dy",
+          "shap_value": 0.011408464146341874
+        },
+        {
+          "feature": "r2_cand1_dx",
+          "shap_value": 0.00952622406372585
+        }
+      ]
+    }
+  ]
+}

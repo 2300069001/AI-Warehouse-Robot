@@ -1,0 +1,24 @@
+[
+  {
+    "model": "lstm",
+    "window": 12,
+    "epochs": 200,
+    "val_samples": 398,
+    "model_mae": 1.0435502529144287,
+    "model_rmse": 1.3199609518051147,
+    "naive_persistence_mae": 1.3718593120574951,
+    "naive_persistence_rmse": 1.797541618347168,
+    "beats_naive_baseline": true
+  },
+  {
+    "model": "transformer",
+    "window": 12,
+    "epochs": 200,
+    "val_samples": 398,
+    "model_mae": 1.068649411201477,
+    "model_rmse": 1.3480112552642822,
+    "naive_persistence_mae": 1.3718593120574951,
+    "naive_persistence_rmse": 1.797541618347168,
+    "beats_naive_baseline": true
+  }
+]
