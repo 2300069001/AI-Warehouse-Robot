@@ -1,18 +1,37 @@
 # AI-Powered Multi-Agent Warehouse Robot Task Allocation and Path Planning
 
+[![Tests](https://img.shields.io/badge/tests-25%20passing-brightgreen)](tests/)
+[![Python](https://img.shields.io/badge/python-3.11-blue)](requirements.txt)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+
 A capstone project simulating an Amazon-Robotics-style automated warehouse: multiple
 autonomous mobile robots receive tasks dynamically, coordinate with each other, avoid
-collisions, and optimize delivery time and travel distance. Built in phases — see
-[docs/roadmap.md](docs/roadmap.md) for what's implemented vs. planned.
+collisions, and optimize delivery time and travel distance — plus a MARL task-allocation
+policy benchmarked (honestly, including where it loses) against a greedy baseline, SHAP
+explainability, demand forecasting, a live dashboard, YOLOv11 perception, and a ROS2
+reference architecture.
 
-## Status
+![Warehouse simulation demo](simulation/demo_output.gif)
+*(regenerate with `python simulation/demo.py`)*
 
-**Phase 1 (this repo, today): core multi-robot simulation engine — implemented and tested.**
-Greedy nearest-robot task allocation, A* path planning, deadlock-free collision
-avoidance, and battery/charging management, all runnable and covered by automated
-tests. Everything else in the full project vision (MARL, ROS2/Gazebo, YOLO, the
-FastAPI/React dashboard, the IEEE paper, etc.) is scoped in the roadmap but not yet
-built — later phases replace and extend this engine rather than starting over.
+## Status — what's actually built and tested vs. what's documented-only
+
+| Phase | What | Status |
+|---|---|---|
+| 1 | Core grid sim: A*, greedy allocation, collision resolution, battery/charging | ✅ Built, tested (8 tests) |
+| 2 | MARL task allocation (PPO), D* Lite, RRT*, baseline-vs-MARL comparison | ✅ Built, tested (5 tests), real (incl. negative) results |
+| 3 | FastAPI backend + React/Tailwind live dashboard | ✅ Built, tested (6 tests), verified in-browser |
+| 4 | YOLOv11 human/object detection | ✅ Built, tested (2 tests), real inference verified |
+| 4 | ROS2 nodes (task exec, battery, perception), Gazebo/Isaac Sim | 📝 Written, **not run** — no ROS2 in this dev environment |
+| 5 | SHAP explainability, LSTM/Transformer forecasting (4 tests) | ✅ Built, tested, real numbers |
+| 5 | Docker + AWS deployment docs | 📝 Written, **not built/run** — no Docker in this dev environment |
+| 6 | Literature survey (18 papers), IEEE paper draft | ✅ Real, web-verified citations |
+| 7 | Resume bullets, interview prep | ✅ See `docs/` |
+
+Items marked 📝 are real code/config written to a documented standard but
+**not executed** — see [docs/roadmap.md](docs/roadmap.md) for exactly why
+(mainly: this development environment has no ROS2/Gazebo/Docker installed)
+and what to verify before relying on them.
 
 ## Quickstart
 
@@ -21,59 +40,64 @@ python -m venv .venv
 .venv\Scripts\activate        # Windows
 pip install -r requirements.txt
 
-# Run the automated tests
+# Run the core automated tests
 python -m pytest tests/ -v
 
 # Run the simulation and render a GIF + metrics summary
 python simulation/demo.py --steps 400 --robots 6 --out simulation/demo_output.gif
+
+# Train the MARL policy and compare against the greedy baseline
+python simulation/train_marl.py --timesteps 60000
+python simulation/compare_baseline_vs_marl.py --episodes 10
+
+# Backend + dashboard
+cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload
+cd frontend && npm install && npm run dev
 ```
 
-## What's actually running right now
+## Architecture
 
-`simulation/warehouse_sim/` is a self-contained, dependency-light multi-robot
-simulation:
+See [docs/architecture/system_architecture.md](docs/architecture/system_architecture.md)
+for the full component diagram (Mermaid) and [docs/roadmap.md](docs/roadmap.md) for
+the phase-by-phase build plan.
 
-- **Grid** ([grid.py](simulation/warehouse_sim/grid.py)) — Kiva-style shelf layout with
-  aisles, pickup points, delivery stations, and charging stations, generated
-  procedurally.
-- **A\* planner** ([planners/astar.py](simulation/warehouse_sim/planners/astar.py)) —
-  4-connected shortest-path planning around shelves.
-- **Task manager** ([task_manager.py](simulation/warehouse_sim/task_manager.py)) —
-  spawns pickup→delivery tasks and greedily assigns each idle robot to its nearest
-  pending task. This is the **baseline** that a later MARL allocator is benchmarked
-  against.
-- **Environment** ([envs/warehouse_env.py](simulation/warehouse_sim/envs/warehouse_env.py)) —
-  the simulation loop: task allocation, battery-aware charging dispatch, a
-  fixed-point multi-robot collision resolver (provably no two robots ever occupy the
-  same cell in the same step — see the tests), and a deadlock-breaking
-  sidestep-and-replan heuristic for robots stuck facing off in single-width aisles.
-- **Metrics** ([metrics.py](simulation/warehouse_sim/metrics.py)) — task completion
-  time, waiting time, throughput, distance/energy, collisions avoided — the exact
-  metrics needed later to compare baseline vs. RL, and A* vs. D* Lite.
-- **Renderer** ([render.py](simulation/warehouse_sim/render.py)) — matplotlib
-  visualization, used by [simulation/demo.py](simulation/demo.py) to produce an
-  animated GIF of a run.
+## Real results (not fabricated — see `research/results/`)
 
-Run `python -m pytest tests/ -v` — 8 tests cover grid generation, A* correctness,
-the zero-collision invariant under 100+ steps with 8 robots, and battery/charging
-consistency.
+- **Planners:** A* and D* Lite produce identical path lengths (9.14 steps avg, 30
+  trials); D* Lite's incremental replan after a new obstacle is demonstrated in
+  `tests/test_planners.py`, not just claimed.
+- **MARL vs. greedy baseline:** the greedy baseline currently wins (0.165 vs 0.144
+  tasks/step) at a 60k-timestep training budget — reported honestly, diagnosed with
+  SHAP (the policy under-weights task-distance features), not hidden.
+- **Forecasting:** LSTM (MAE 1.04) and Transformer (MAE 1.07) both beat a naive
+  persistence baseline (MAE 1.37) on held-out synthetic demand data.
+
+Full writeup: [research/results/README.md](research/results/README.md),
+[research/paper/draft.md](research/paper/draft.md) (IEEE-format draft).
 
 ## Project layout
 
 ```
-backend/        FastAPI service (Phase 3: task API, inventory DB, dashboard backend)
-frontend/       React + Tailwind dashboard (Phase 3)
-robot/          ROS2 packages: Navigation2, SLAM, robot-side control (Phase 4)
-simulation/     Phase 1 core sim (implemented) + Gazebo/Isaac Sim world files (Phase 4)
-models/         Trained model artifacts: MARL policies, YOLOv11 weights, forecasting models
-dataset/        Datasets and synthetic data generation scripts
-research/       Literature survey, IEEE paper drafts, experiment results
-deployment/     Docker Compose, AWS deployment configs
-docs/           Architecture docs, diagrams, roadmap
-tests/          Automated tests
+backend/        FastAPI service — live sim state via REST + WebSocket, SQLite task history
+frontend/       React + Tailwind + Recharts live dashboard (digital twin)
+robot/          ROS2 node skeletons (untested here) + robot/perception/ (YOLOv11, tested)
+simulation/     Core grid sim, planners, MARL env, training/comparison scripts
+explainability/ SHAP explanation of the MARL policy's decisions
+forecasting/    LSTM/Transformer demand forecasters
+models/         Trained MARL policy (marl_policy.zip) + YOLO weights (gitignored)
+research/       Literature survey, IEEE paper draft, experiment result JSON
+deployment/     Docker Compose, AWS deployment docs (not built/run here)
+docs/           Architecture docs, roadmap, resume/interview prep
+tests/          25 automated tests (root) + 6 more (backend/tests/)
 ```
+
+## Docs
+
+- [docs/roadmap.md](docs/roadmap.md) — phase-by-phase plan and honest scope notes
+- [docs/architecture/system_architecture.md](docs/architecture/system_architecture.md)
+- [docs/resume_bullets.md](docs/resume_bullets.md) — ATS-friendly resume content
+- [docs/interview_prep.md](docs/interview_prep.md) — technical/HR/viva/system-design Q&A
 
 ## License
 
-TBD — add a license (MIT/Apache-2.0 recommended for a portfolio project) before
-making the GitHub repo public.
+MIT — see [LICENSE](LICENSE).
