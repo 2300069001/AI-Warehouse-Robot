@@ -11,19 +11,24 @@ run the PDF through your university's actual plagiarism tool.
 
 Every sentence in `IEEE_Paper.pdf` was composed directly for this paper —
 none were copy-pasted from the 18 surveyed sources. To verify no
-*accidental* verbatim overlap slipped in, five distinctive sentences (not
-generic academic boilerplate) were searched verbatim on the open web:
+*accidental* verbatim overlap slipped in, seven distinctive sentences (not
+generic academic boilerplate), spanning both the original 3-page draft and
+the expanded 6-page version's new sections (related work, bug-discovery
+narrative, threats to validity), were searched verbatim on the open web:
 
 1. "under-weights task-distance features relative to coarse idle/battery flags"
 2. "a negative result we analyze rather than hide"
 3. "turning a negative result into an actionable finding rather than a dead end"
 4. "MARL policy achieves 0.144 tasks/step" (the paper's own numeric result)
 5. "we found no paper combining... same-conditions MARL-vs-heuristic comparison"
+6. "a robot parked at a single-cell graph cut-vertex indefinitely blocked all traffic" (Section VII bug narrative)
+7. "the reported gap could partly reflect this specific network initialization rather than a fully general property" (Section VIII, threats to validity)
 
-**Result: no exact-match hits for any of the five.** Search returned only
+**Result: no exact-match hits for any of the seven.** Search returned only
 topically-related pages (generic advice on reporting negative results,
-unrelated MARL papers), never the literal phrase — consistent with
-original composition, not copying.
+unrelated deadlock-avoidance patents, unrelated ML-generalization papers),
+never the literal phrase — consistent with original composition, not
+copying.
 
 ## What could still trip a real plagiarism scanner
 
