@@ -1,0 +1,12 @@
+# Phase 1 — core simulation (implemented, tested)
+numpy>=1.26
+matplotlib>=3.8
+imageio>=2.34
+pytest>=8.0
+
+# Phase 2+ — added when their modules are implemented:
+# gymnasium, pettingzoo, stable-baselines3, torch   (MARL task allocation / DRL collision avoidance)
+# ultralytics                                        (YOLOv11 object detection)
+# opencv-python                                      (computer vision pipeline)
+# fastapi, uvicorn, sqlalchemy, psycopg2-binary       (backend API + PostgreSQL)
+# shap, lime                                          (explainable AI)
