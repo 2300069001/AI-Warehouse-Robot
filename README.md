@@ -50,9 +50,10 @@ python simulation/demo.py --steps 400 --robots 6 --out simulation/demo_output.gi
 python simulation/train_marl.py --timesteps 60000
 python simulation/compare_baseline_vs_marl.py --episodes 10
 
-# Backend + dashboard
-cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload
+# Backend + dashboard (run each in its own terminal, both stay running)
+cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload --port 8001
 cd frontend && npm install && npm run dev
+# then open http://localhost:5173
 ```
 
 ## Architecture
