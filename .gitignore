@@ -15,3 +15,6 @@ simulation/demo_frame_preview.png
 models/*.pt
 models/*.pth
 dataset/raw/
+backend/warehouse.db
+backend/test_warehouse.db
+*.db

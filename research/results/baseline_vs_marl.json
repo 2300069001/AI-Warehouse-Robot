@@ -1,0 +1,242 @@
+{
+  "summary": {
+    "episodes": 10,
+    "ticks_per_episode": 1000,
+    "baseline_greedy": {
+      "tasks_completed": {
+        "mean": 164.7,
+        "std": 11.849472562101658
+      },
+      "avg_completion_time": {
+        "mean": 102.19449743989688,
+        "std": 11.395378472347268
+      },
+      "avg_waiting_time": {
+        "mean": 75.66375428737129,
+        "std": 10.049460193260789
+      },
+      "throughput_per_step": {
+        "mean": 0.16469999999999999,
+        "std": 0.011849472562101657
+      },
+      "total_distance": {
+        "mean": 3784.0,
+        "std": 165.3148511174964
+      },
+      "collisions_avoided": {
+        "mean": 1928.4,
+        "std": 186.48656788090665
+      }
+    },
+    "marl_ppo": {
+      "tasks_completed": {
+        "mean": 144.4,
+        "std": 11.60344776348823
+      },
+      "avg_completion_time": {
+        "mean": 126.67007867452294,
+        "std": 10.475044455700628
+      },
+      "avg_waiting_time": {
+        "mean": 94.99714104241885,
+        "std": 8.217154955618826
+      },
+      "throughput_per_step": {
+        "mean": 0.14440000000000003,
+        "std": 0.011603447763488227
+      },
+      "total_distance": {
+        "mean": 3422.5,
+        "std": 155.42538402719165
+      },
+      "collisions_avoided": {
+        "mean": 2033.0,
+        "std": 200.09897550962123
+      }
+    }
+  },
+  "baseline_runs": [
+    {
+      "tasks_completed": 157,
+      "avg_completion_time": 119.64968152866243,
+      "avg_waiting_time": 91.28662420382166,
+      "throughput_per_step": 0.157,
+      "total_distance": 3639,
+      "collisions_avoided": 2107,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 167,
+      "avg_completion_time": 95.06586826347305,
+      "avg_waiting_time": 67.562874251497,
+      "throughput_per_step": 0.167,
+      "total_distance": 3780,
+      "collisions_avoided": 1925,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 174,
+      "avg_completion_time": 94.67241379310344,
+      "avg_waiting_time": 69.97126436781609,
+      "throughput_per_step": 0.174,
+      "total_distance": 3930,
+      "collisions_avoided": 1757,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 154,
+      "avg_completion_time": 119.93506493506493,
+      "avg_waiting_time": 90.72727272727273,
+      "throughput_per_step": 0.154,
+      "total_distance": 3629,
+      "collisions_avoided": 2062,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 187,
+      "avg_completion_time": 95.08021390374331,
+      "avg_waiting_time": 72.01069518716578,
+      "throughput_per_step": 0.187,
+      "total_distance": 4053,
+      "collisions_avoided": 1646,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 176,
+      "avg_completion_time": 90.51704545454545,
+      "avg_waiting_time": 64.51704545454545,
+      "throughput_per_step": 0.176,
+      "total_distance": 4017,
+      "collisions_avoided": 1676,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 168,
+      "avg_completion_time": 107.69642857142857,
+      "avg_waiting_time": 80.33928571428571,
+      "throughput_per_step": 0.168,
+      "total_distance": 3774,
+      "collisions_avoided": 1923,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 145,
+      "avg_completion_time": 86.57241379310345,
+      "avg_waiting_time": 61.40689655172414,
+      "throughput_per_step": 0.145,
+      "total_distance": 3529,
+      "collisions_avoided": 2252,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 154,
+      "avg_completion_time": 112.51948051948052,
+      "avg_waiting_time": 84.41558441558442,
+      "throughput_per_step": 0.154,
+      "total_distance": 3667,
+      "collisions_avoided": 2061,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 165,
+      "avg_completion_time": 100.23636363636363,
+      "avg_waiting_time": 74.4,
+      "throughput_per_step": 0.165,
+      "total_distance": 3822,
+      "collisions_avoided": 1875,
+      "steps": 1000
+    }
+  ],
+  "marl_runs": [
+    {
+      "tasks_completed": 129,
+      "avg_completion_time": 146.50387596899225,
+      "avg_waiting_time": 110.83720930232558,
+      "throughput_per_step": 0.129,
+      "total_distance": 3232,
+      "collisions_avoided": 2323,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 152,
+      "avg_completion_time": 121.75657894736842,
+      "avg_waiting_time": 91.97368421052632,
+      "throughput_per_step": 0.152,
+      "total_distance": 3500,
+      "collisions_avoided": 1930,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 161,
+      "avg_completion_time": 109.69565217391305,
+      "avg_waiting_time": 82.12422360248448,
+      "throughput_per_step": 0.161,
+      "total_distance": 3706,
+      "collisions_avoided": 1655,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 144,
+      "avg_completion_time": 128.75,
+      "avg_waiting_time": 97.75694444444444,
+      "throughput_per_step": 0.144,
+      "total_distance": 3445,
+      "collisions_avoided": 1993,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 155,
+      "avg_completion_time": 123.25806451612904,
+      "avg_waiting_time": 92.47096774193548,
+      "throughput_per_step": 0.155,
+      "total_distance": 3414,
+      "collisions_avoided": 2046,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 138,
+      "avg_completion_time": 133.97101449275362,
+      "avg_waiting_time": 103.34782608695652,
+      "throughput_per_step": 0.138,
+      "total_distance": 3441,
+      "collisions_avoided": 1985,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 156,
+      "avg_completion_time": 119.53846153846153,
+      "avg_waiting_time": 88.6025641025641,
+      "throughput_per_step": 0.156,
+      "total_distance": 3526,
+      "collisions_avoided": 1903,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 150,
+      "avg_completion_time": 114.84,
+      "avg_waiting_time": 85.40666666666667,
+      "throughput_per_step": 0.15,
+      "total_distance": 3489,
+      "collisions_avoided": 1995,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 132,
+      "avg_completion_time": 131.16666666666666,
+      "avg_waiting_time": 97.13636363636364,
+      "throughput_per_step": 0.132,
+      "total_distance": 3365,
+      "collisions_avoided": 2098,
+      "steps": 1000
+    },
+    {
+      "tasks_completed": 127,
+      "avg_completion_time": 137.2204724409449,
+      "avg_waiting_time": 100.31496062992126,
+      "throughput_per_step": 0.127,
+      "total_distance": 3107,
+      "collisions_avoided": 2402,
+      "steps": 1000
+    }
+  ]
+}

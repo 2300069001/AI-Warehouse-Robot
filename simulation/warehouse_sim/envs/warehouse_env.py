@@ -100,10 +100,20 @@ class WarehouseEnv:
     # Step
     # ------------------------------------------------------------------ #
     def step(self) -> Dict:
+        return self.tick(allocate=True)
+
+    def tick(self, allocate: bool = True) -> Dict:
+        """One simulation tick. Pass allocate=False to skip the built-in
+        greedy allocator when an external allocator (e.g. a MARL policy,
+        see envs/marl_task_env.py) is driving task assignment instead via
+        assign_task(). Movement, collision resolution, deadlock recovery,
+        battery/charging, and arrivals always run either way — only task
+        *assignment* is swappable."""
         self.t += 1
 
         self.task_manager.maybe_spawn_task(self.t)
-        self._allocate_tasks()
+        if allocate:
+            self._allocate_tasks()
         self._dispatch_low_battery_robots()
         self._break_deadlocks()
         distance_this_step, collisions_this_step = self._resolve_and_move()
@@ -117,23 +127,35 @@ class WarehouseEnv:
             self.step()
         return self.metrics.summary()
 
+    def assign_task(self, robot: Robot, task) -> bool:
+        """Public hook for external allocators: assign a specific pending
+        task to a specific available robot. Returns False (task left
+        untouched) if the pickup point is unreachable."""
+        path = astar(robot.position, task.pickup, self.grid.neighbors)
+        if path is None:
+            return False
+        robot.current_task = task
+        robot.state = RobotState.TO_PICKUP
+        robot.path = path[1:]
+        task.assigned_at = self.t
+        task.assigned_robot = robot.robot_id
+        task.status = TaskStatus.ASSIGNED
+        if task in self.task_manager.pending:
+            self.task_manager.pending.remove(task)
+        return True
+
     # ------------------------------------------------------------------ #
     # Internals
     # ------------------------------------------------------------------ #
     def _allocate_tasks(self) -> None:
         assignments = self.task_manager.allocate(self.robots, self.t, manhattan)
         for robot, task in assignments:
-            path = astar(robot.position, task.pickup, self.grid.neighbors)
-            if path is None:
+            if not self.assign_task(robot, task):
                 # Unreachable pickup point: return the task to the queue.
                 task.status = TaskStatus.PENDING
                 task.assigned_robot = None
                 task.assigned_at = None
                 self.task_manager.pending.append(task)
-                continue
-            robot.current_task = task
-            robot.state = RobotState.TO_PICKUP
-            robot.path = path[1:]
 
     def _dispatch_low_battery_robots(self) -> None:
         for robot in self.robots:
