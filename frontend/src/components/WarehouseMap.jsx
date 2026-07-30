@@ -18,9 +18,10 @@ export default function WarehouseMap({ grid, state }) {
   const height = grid.rows * CELL
 
   return (
+    <div className="animated-map-bg rounded-lg border border-slate-800 overflow-hidden">
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="w-full h-auto rounded-lg bg-slate-900 border border-slate-800"
+      className="w-full h-auto block"
     >
       {grid.shelves.map(([r, c]) => (
         <rect
@@ -90,5 +91,6 @@ export default function WarehouseMap({ grid, state }) {
         )
       })}
     </svg>
+    </div>
   )
 }

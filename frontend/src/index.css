@@ -30,3 +30,19 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .mesh-blob { animation: none !important; }
 }
+
+@keyframes map-gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-map-bg {
+  background: linear-gradient(120deg, #0f172a, #1e3a8a, #4c1d95, #0e7490, #0f172a);
+  background-size: 400% 400%;
+  animation: map-gradient-shift 10s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-map-bg { animation: none !important; }
+}
