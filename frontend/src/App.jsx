@@ -1,4 +1,5 @@
 import { useWarehouse } from './hooks/useWarehouse'
+import AnimatedBackground from './components/AnimatedBackground'
 import WarehouseMap from './components/WarehouseMap'
 import RobotPanel from './components/RobotPanel'
 import TaskQueue from './components/TaskQueue'
@@ -8,7 +9,9 @@ export default function App() {
   const { grid, state, connected, history, reset } = useWarehouse()
 
   return (
-    <div className="min-h-screen bg-[#0f1117] text-slate-100 p-6">
+    <div className="min-h-screen text-slate-100 p-6">
+      <AnimatedBackground />
+
       <header className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-xl font-semibold">Warehouse Digital Twin</h1>
@@ -34,22 +37,22 @@ export default function App() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <section className="lg:col-span-2 space-y-4">
-          <div className="rounded-lg border border-slate-800 p-4">
+          <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
             <h2 className="text-sm font-medium text-slate-400 mb-3">Live map</h2>
             <WarehouseMap grid={grid} state={state} />
           </div>
-          <div className="rounded-lg border border-slate-800 p-4">
+          <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
             <h2 className="text-sm font-medium text-slate-400 mb-3">Task queue</h2>
             <TaskQueue tasks={state?.pending_tasks ?? []} />
           </div>
         </section>
 
         <section className="space-y-4">
-          <div className="rounded-lg border border-slate-800 p-4">
+          <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
             <h2 className="text-sm font-medium text-slate-400 mb-3">Robots</h2>
             <RobotPanel robots={state?.robots ?? []} />
           </div>
-          <div className="rounded-lg border border-slate-800 p-4">
+          <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
             <h2 className="text-sm font-medium text-slate-400 mb-3">Analytics</h2>
             <MetricsPanel metrics={state?.metrics} history={history} />
           </div>
