@@ -11,10 +11,30 @@ export function useWarehouse() {
   const wsRef = useRef(null)
 
   useEffect(() => {
-    fetch(`${API_BASE}/api/grid`)
-      .then((r) => r.json())
-      .then(setGrid)
-      .catch(() => {})
+    let cancelled = false
+    let retryTimer
+
+    // Unlike the WebSocket below, a plain fetch has no built-in retry — if
+    // this runs before the backend is up (or mid hot-reload), it used to
+    // fail once and give up forever, leaving the map stuck on "Loading
+    // grid…" even after the backend came online. Retry until it succeeds.
+    function loadGrid() {
+      fetch(`${API_BASE}/api/grid`)
+        .then((r) => {
+          if (!r.ok) throw new Error(`grid fetch failed: ${r.status}`)
+          return r.json()
+        })
+        .then((data) => !cancelled && setGrid(data))
+        .catch(() => {
+          if (!cancelled) retryTimer = setTimeout(loadGrid, 1500)
+        })
+    }
+
+    loadGrid()
+    return () => {
+      cancelled = true
+      clearTimeout(retryTimer)
+    }
   }, [])
 
   useEffect(() => {
