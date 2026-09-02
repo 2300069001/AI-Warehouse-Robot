@@ -38,11 +38,35 @@ body {
 }
 
 .animated-map-bg {
-  background: linear-gradient(120deg, #0f172a, #1e3a8a, #4c1d95, #0e7490, #0f172a);
+  /* Deep-blue/cyan "AMR ops floor" tone instead of a multi-hue rainbow —
+     matches the sci-fi warehouse reference look while staying cohesive. */
+  background: linear-gradient(120deg, #061225, #0b2545, #0e3a5f, #0a4a5e, #061225);
   background-size: 400% 400%;
-  animation: map-gradient-shift 10s ease infinite;
+  animation: map-gradient-shift 14s ease infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animated-map-bg { animation: none !important; }
+}
+
+@keyframes pulse-ring {
+  0%   { r: 10; stroke-opacity: 0.55; }
+  100% { r: 22; stroke-opacity: 0; }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes station-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.75; }
+}
+
+.station-pulse {
+  animation: station-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring, .station-pulse { animation: none !important; }
 }

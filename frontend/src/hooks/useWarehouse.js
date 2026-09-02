@@ -8,7 +8,9 @@ export function useWarehouse() {
   const [state, setState] = useState(null)
   const [connected, setConnected] = useState(false)
   const [history, setHistory] = useState([])
+  const [trails, setTrails] = useState({})
   const wsRef = useRef(null)
+  const prevPositionsRef = useRef({})
 
   useEffect(() => {
     let cancelled = false
@@ -54,6 +56,20 @@ export function useWarehouse() {
       ws.onerror = () => ws.close()
       ws.onmessage = (event) => {
         const data = JSON.parse(event.data)
+
+        // Real movement trails: each robot's actual last hop (previous
+        // tick's position -> this tick's), not a fabricated/simulated path
+        // — only recorded when the position genuinely changed.
+        const newTrails = {}
+        data.robots.forEach((r) => {
+          const prev = prevPositionsRef.current[r.id]
+          if (prev && (prev[0] !== r.position[0] || prev[1] !== r.position[1])) {
+            newTrails[r.id] = { from: prev, to: r.position }
+          }
+          prevPositionsRef.current[r.id] = r.position
+        })
+        setTrails(newTrails)
+
         setState(data)
         setHistory((prev) => {
           const next = [
@@ -79,5 +95,5 @@ export function useWarehouse() {
 
   const reset = () => fetch(`${API_BASE}/api/reset`, { method: 'POST' })
 
-  return { grid, state, connected, history, reset, apiBase: API_BASE }
+  return { grid, state, connected, history, trails, reset, apiBase: API_BASE }
 }
