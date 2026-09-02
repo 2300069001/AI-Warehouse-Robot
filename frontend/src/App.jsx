@@ -4,6 +4,7 @@ import WarehouseMap from './components/WarehouseMap'
 import RobotPanel from './components/RobotPanel'
 import TaskQueue from './components/TaskQueue'
 import MetricsPanel from './components/MetricsPanel'
+import FleetStatus from './components/FleetStatus'
 
 export default function App() {
   const { grid, state, connected, history, trails, reset } = useWarehouse()
@@ -48,6 +49,14 @@ export default function App() {
         </section>
 
         <section className="space-y-4">
+          <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
+            <h2 className="text-sm font-medium text-slate-400 mb-3">Fleet status</h2>
+            <FleetStatus
+              robots={state?.robots ?? []}
+              pendingTaskCount={state?.pending_tasks?.length ?? 0}
+              metrics={state?.metrics}
+            />
+          </div>
           <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
             <h2 className="text-sm font-medium text-slate-400 mb-3">Robots</h2>
             <RobotPanel robots={state?.robots ?? []} />

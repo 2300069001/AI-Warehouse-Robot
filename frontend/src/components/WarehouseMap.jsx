@@ -48,6 +48,27 @@ export default function WarehouseMap({ grid, state, trails = {} }) {
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          <filter id="glow-strong" x="-150%" y="-150%" width="400%" height="400%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          {ROBOT_COLORS.map((color, i) => (
+            <marker
+              key={i}
+              id={`arrow-${i}`}
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="5"
+              markerHeight="5"
+              orient="auto-start-reverse"
+            >
+              <path d="M 0 0 L 10 5 L 0 10 z" fill={color} />
+            </marker>
+          ))}
         </defs>
 
         {/* graph-paper grid, matching the reference art's tech-floor feel */}
@@ -71,7 +92,7 @@ export default function WarehouseMap({ grid, state, trails = {} }) {
           const cx = c * CELL + CELL / 2
           const cy = r * CELL + CELL / 2
           return (
-            <g key={`del-${r}-${c}`} className="station-pulse">
+            <g key={`del-${r}-${c}`} className="station-pulse" filter="url(#glow-strong)">
               <circle cx={cx} cy={cy} r={CELL * 0.36} fill="none" stroke="#34d399" strokeWidth="1.5" />
               <circle cx={cx} cy={cy} r={CELL * 0.14} fill="#34d399" />
             </g>
@@ -82,7 +103,7 @@ export default function WarehouseMap({ grid, state, trails = {} }) {
           const cx = c * CELL + CELL / 2
           const cy = r * CELL + CELL / 2
           return (
-            <g key={`chg-${r}-${c}`} className="station-pulse">
+            <g key={`chg-${r}-${c}`} className="station-pulse" filter="url(#glow-strong)">
               <rect
                 x={cx - CELL * 0.3} y={cy - CELL * 0.3}
                 width={CELL * 0.6} height={CELL * 0.6}
@@ -96,11 +117,12 @@ export default function WarehouseMap({ grid, state, trails = {} }) {
           )
         })}
 
-        {/* motion trails: each robot's real last hop, fading beam */}
+        {/* motion trails: each robot's real last hop, neon directional beam */}
         {state?.robots.map((robot) => {
           const trail = trails[robot.id]
           if (!trail) return null
-          const color = ROBOT_COLORS[robot.id % ROBOT_COLORS.length]
+          const colorIdx = robot.id % ROBOT_COLORS.length
+          const color = ROBOT_COLORS[colorIdx]
           const [fr, fc] = trail.from
           const [tr, tc] = trail.to
           return (
@@ -108,8 +130,9 @@ export default function WarehouseMap({ grid, state, trails = {} }) {
               key={`trail-${robot.id}`}
               x1={fc * CELL + CELL / 2} y1={fr * CELL + CELL / 2}
               x2={tc * CELL + CELL / 2} y2={tr * CELL + CELL / 2}
-              stroke={color} strokeWidth="3" strokeLinecap="round"
-              opacity="0.45" filter="url(#glow)"
+              stroke={color} strokeWidth="4.5" strokeLinecap="round"
+              opacity="0.7" filter="url(#glow-strong)"
+              markerEnd={`url(#arrow-${colorIdx})`}
             />
           )
         })}
