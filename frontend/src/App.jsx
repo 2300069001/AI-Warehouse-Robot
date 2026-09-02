@@ -1,7 +1,6 @@
 import { useWarehouse } from './hooks/useWarehouse'
 import AnimatedBackground from './components/AnimatedBackground'
 import WarehouseMap from './components/WarehouseMap'
-import StaticReferenceMap from './components/StaticReferenceMap'
 import RobotPanel from './components/RobotPanel'
 import TaskQueue from './components/TaskQueue'
 import MetricsPanel from './components/MetricsPanel'
@@ -40,16 +39,7 @@ export default function App() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <section className="lg:col-span-2 space-y-4">
           <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-medium text-slate-400">Warehouse map</h2>
-              <span className="text-[10px] uppercase tracking-wide text-amber-400/80 bg-amber-400/10 px-2 py-0.5 rounded">
-                Static preview — not live
-              </span>
-            </div>
-            <StaticReferenceMap />
-          </div>
-          <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
-            <h2 className="text-sm font-medium text-slate-400 mb-3">Live map (real simulation data)</h2>
+            <h2 className="text-sm font-medium text-slate-400 mb-3">Live map</h2>
             <WarehouseMap grid={grid} state={state} trails={trails} />
           </div>
           <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">

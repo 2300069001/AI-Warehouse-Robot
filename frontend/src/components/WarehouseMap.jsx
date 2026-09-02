@@ -74,19 +74,23 @@ export default function WarehouseMap({ grid, state, trails = {} }) {
         {/* graph-paper grid, matching the reference art's tech-floor feel */}
         <rect x="0" y="0" width={width} height={height} fill="url(#grid-lines)" />
 
-        {grid.shelves.map(([r, c]) => (
-          <rect
-            key={`shelf-${r}-${c}`}
-            x={c * CELL + 2}
-            y={r * CELL + 2}
-            width={CELL - 4}
-            height={CELL - 4}
-            rx={3}
-            fill="url(#shelf-fill)"
-            stroke="#22d3ee"
-            strokeOpacity="0.18"
-          />
-        ))}
+        {grid.shelves.map(([r, c]) => {
+          const x = c * CELL + 2
+          const y = r * CELL + 2
+          const w = CELL - 4
+          const h = CELL - 4
+          return (
+            <g key={`shelf-${r}-${c}`}>
+              <rect x={x} y={y} width={w} height={h} rx={3}
+                    fill="url(#shelf-fill)" stroke="#22d3ee" strokeOpacity="0.18" />
+              {/* rack-level divider lines, evoking warehouse shelving */}
+              <line x1={x + 3} y1={y + h * 0.4} x2={x + w - 3} y2={y + h * 0.4}
+                    stroke="#22d3ee" strokeOpacity="0.15" strokeWidth="1" />
+              <line x1={x + 3} y1={y + h * 0.7} x2={x + w - 3} y2={y + h * 0.7}
+                    stroke="#22d3ee" strokeOpacity="0.15" strokeWidth="1" />
+            </g>
+          )
+        })}
 
         {grid.delivery_points.map(([r, c]) => {
           const cx = c * CELL + CELL / 2
@@ -159,6 +163,7 @@ export default function WarehouseMap({ grid, state, trails = {} }) {
                 rx={6} fill={color} filter="url(#glow)"
                 stroke="#0f172a" strokeWidth="1"
               />
+              <circle cx={cx} cy={cy - CELL * 0.2} r={2} fill="#0f172a" opacity="0.6" />
               <text
                 x={cx} y={cy + 4}
                 textAnchor="middle" fontSize={11} fontWeight="700"
