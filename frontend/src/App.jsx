@@ -7,7 +7,7 @@ import MetricsPanel from './components/MetricsPanel'
 import FleetStatus from './components/FleetStatus'
 
 export default function App() {
-  const { grid, state, connected, history, trails, reset } = useWarehouse()
+  const { state, connected, history, reset } = useWarehouse()
 
   return (
     <div className="min-h-screen text-slate-100 p-6">
@@ -40,7 +40,7 @@ export default function App() {
         <section className="lg:col-span-2 space-y-4">
           <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
             <h2 className="text-sm font-medium text-slate-400 mb-3">Live map</h2>
-            <WarehouseMap grid={grid} state={state} trails={trails} />
+            <WarehouseMap />
           </div>
           <div className="rounded-lg border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-4">
             <h2 className="text-sm font-medium text-slate-400 mb-3">Task queue</h2>
