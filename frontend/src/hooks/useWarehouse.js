@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 
 const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8000'
 const WS_BASE = API_BASE.replace(/^http/, 'ws')
@@ -16,12 +16,12 @@ export function useWarehouse() {
     let cancelled = false
     let retryTimer
 
-    // Unlike the WebSocket below, a plain fetch has no built-in retry — if
+    // Unlike the WebSocket below, a plain fetch has no built-in retry â€” if
     // this runs before the backend is up (or mid hot-reload), it used to
     // fail once and give up forever, leaving the map stuck on "Loading
-    // grid…" even after the backend came online. Retry until it succeeds.
+    // gridâ€¦" even after the backend came online. Retry until it succeeds.
     function loadGrid() {
-      fetch(`${API_BASE}/api/grid`)
+      fetch(`${import.meta.env.BASE_URL}grid.json`)
         .then((r) => {
           if (!r.ok) throw new Error(`grid fetch failed: ${r.status}`)
           return r.json()
@@ -59,7 +59,7 @@ export function useWarehouse() {
 
         // Real movement trails: each robot's actual last hop (previous
         // tick's position -> this tick's), not a fabricated/simulated path
-        // — only recorded when the position genuinely changed.
+        // â€” only recorded when the position genuinely changed.
         const newTrails = {}
         data.robots.forEach((r) => {
           const prev = prevPositionsRef.current[r.id]
@@ -97,3 +97,4 @@ export function useWarehouse() {
 
   return { grid, state, connected, history, trails, reset, apiBase: API_BASE }
 }
+
