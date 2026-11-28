@@ -4,3 +4,5 @@ sqlalchemy>=2.0
 websockets>=12.0
 httpx>=0.27
 psycopg2-binary>=2.9  # for DATABASE_URL=postgresql+psycopg2://... in docker-compose/production; unused with the default sqlite dev URL
+
+gymnasium
