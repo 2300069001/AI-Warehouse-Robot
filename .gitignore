@@ -21,3 +21,16 @@ backend/test_warehouse.db
 *.db
 robot/perception/output/
 *.pt
+.venv/
+venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+dist/
+build/
